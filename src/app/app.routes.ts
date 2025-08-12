@@ -17,7 +17,7 @@ export const routes: Routes = [
         component:Contact
     },
     {
-        path:"products",
+        path:"products/:id",
         component:Product
     },
     {
