@@ -12,7 +12,7 @@ export const authGuard: CanActivateFn = (route, state) => {
 
   // this will come from IAM or 
   // localstorage (if we store) - JWTtoken 
-  const isUserLoggedIn = false;
+  const isUserLoggedIn = true;
   
   if (isUserLoggedIn){
     return true; // allow user to go to the page

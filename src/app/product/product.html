@@ -1,1 +1,13 @@
-<h2>This is product page for {{id}}</h2>
+@if (product !== null){
+    <div>
+         <!-- Later change to name follow our API -->
+        <h2>{{product.title}}</h2>
+        <img [src]="product.image" [alt]="product.title"/>
+        <h6>{{product.price}} - {{product.category}}</h6>
+        <p>{{product.description}}</p>
+    </div>
+
+}
+@else {
+    <p>Loading.....</p>
+}

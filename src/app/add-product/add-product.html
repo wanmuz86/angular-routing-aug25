@@ -1,2 +1,7 @@
 <h2>Add New Product</h2>
 <!-- Reminder to do the form -->
+ <input type="text" name="name" placeholder="Enter product name" [(ngModel)]="name">
+ <input type="text" name="description" placeholder="Enter product description" [(ngModel)]="description">
+ <input type="number" name="price" placeholder="Enter product price" [(ngModel)]="price">
+ <input type="number" name="quantity" placeholder="Enter quantity" [(ngModel)]="quantity">
+ <button (click)="addProductPressed()" [disabled]="name === '' || description === '' || price === 0 || quantity === 0">Add new product</button>

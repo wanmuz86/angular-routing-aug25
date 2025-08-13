@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ActivatedRoute } from '@angular/router';
+import { ProductDTO } from '../models/product-dto';
+// Dependency Injection on the service
+import { Product } from '../services/product';
 
 @Component({
   selector: 'app-product-list',
@@ -10,25 +13,11 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class ProductList implements OnInit {
 
-  products = [
-    {
-      id:1,
-      name:'IPhone 16',
-      price:2999
-    },
-     {
-      id:2,
-      name:'IPhone 16 Pro',
-      price:3999
-    },
-     {
-      id:3,
-      name:'Macbook Pro',
-      price:6999
-    }
+  products : ProductDTO[] = [
+
   ]
 
-  constructor(private activatedRoute:ActivatedRoute){
+  constructor(private activatedRoute:ActivatedRoute, private productService:Product){
 
   }
 
@@ -37,5 +26,12 @@ export class ProductList implements OnInit {
     const limit = this.activatedRoute.snapshot.queryParamMap.get('limit');
     console.log(sortOrder);
     console.log(limit)
+
+    this.productService.getAllProducts().subscribe(
+      {
+        next: (data)=> this.products = data, // If everything is successful, add the data to the variable this.products
+        error: (err)=> console.log(err) // if there is an error, show the error in console
+      }
+    )
   }
 }
