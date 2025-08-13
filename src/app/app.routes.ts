@@ -5,6 +5,9 @@ import { Product } from './product/product';
 import { ProductList } from './product-list/product-list';
 import { PageNotFound } from './page-not-found/page-not-found';
 import { Cart } from './cart/cart';
+import { AddProduct } from './add-product/add-product';
+import { authGuard } from './auth-guard';
+import { checkoutGuard } from './checkout-guard';
 
 export const routes: Routes = [
 
@@ -22,7 +25,13 @@ export const routes: Routes = [
     },
     {
         path:"cart",
-        component:Cart
+        component:Cart,
+        canDeactivate:[checkoutGuard]
+    },
+    {
+        path:"add-product",
+        component:AddProduct,
+        canActivate:[authGuard]
     },
     {
         path:"",
